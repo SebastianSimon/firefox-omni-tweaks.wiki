@@ -7,7 +7,7 @@ The detailed [Super User][super-user] answer talks about the different ways that
 
 1. If Firefox starts in an environment with the `MOZ_PURGE_CACHES` env flag set (to `1`), then the cache will be cleared.
 2. If Firefox starts with the `-purgecaches` option, the cache will be cleared.
-3. If Firefox starts while an (empty) file called `.purgecaches` is in the `…/browser` directory, the cache will be cleared.<sup>1</sup>
+3. If Firefox starts while an (empty) file called `.purgecaches` is in the `…/browser` directory, the cache belonging to `…/browser/omni.ja` will be cleared. If Firefox starts while such a file in the parent directory, the cache belonging to the parent `omni.ja` will be cleared.
 4. The startup cache can be cleared manually by deleting various `/home/⟨user⟩/.cache/mozilla/firefox/⟨profileID⟩.⟨profileType⟩/startupCache` directories.
 
 The first three approaches are all equivalent, but _which_ approach is better than another depends on how Firefox is executed, e.g. from terminal vs. from clicking an icon.
@@ -16,12 +16,6 @@ The current version of the script automatically attempts approaches 3 and 4.
 If any one approach fails, the other still serves as a fallback.
 If, say, the user’s `.cache` directory could not be found, then, at least, Firefox clears the cache at the next startup, but maybe not on subsequent runs.
 If both approaches fail, you’ll need to use one of the above approaches manually.
-
----
-
-<sup>1</sup>: A `.purgecaches` file in the main Firefox directory seems to be ignored.
-
----
 
 ## When reporting issues, be aware of how, if, why, and when the cache is cleared
 
